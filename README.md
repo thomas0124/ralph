@@ -44,7 +44,7 @@ Explore more commands:
 ## 📦 Installation
 
 <details>
-<summary><strong>Homebrew（Recomended）</strong></summary>
+<summary><strong>Homebrew (Recommended)</strong></summary>
 
 ```sh
 brew install thomas0124/tap/ralph
@@ -78,7 +78,8 @@ go install github.com/thomas0124/ralph/cmd/ralph@latest
 |---------|------|
 | `ralph init` | Set up the harness in a project |
 | `ralph upgrade` | Upgrade to the latest templates using a three-way merge |
-| `ralph doctor` | Upgrade to the latest templates using a three-way merge |
+| `ralph migrate` | Run workspace migrations |
+| `ralph doctor` | Run health checks for the harness and org runtime |
 | `ralph pack add <lang>` | Add a language pack |
 | `ralph pack rm <lang>` | Remove a language pack |
 | `ralph insights` | Aggregate and display pipeline execution data |
@@ -100,7 +101,7 @@ go install github.com/thomas0124/ralph/cmd/ralph@latest
 │                                               │                                      │
 │                                               ▼                                      │
 │                                               /sync-docs ──▶ /cross-review ──▶ /pr   │
-│                                                                （optional)　　　　　　  |
+│                                                                (optional)            │
 └──────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -329,6 +330,6 @@ Codex implements  → Claude reviews
 
 > Important: Always declare model: explicitly in agent frontmatter. Omitting it causes inheritance and can unintentionally launch more expensive models multiple times.
 
-## ライセンス
+## License
 
 [MIT](LICENSE) © thomas0124
