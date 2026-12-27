@@ -66,6 +66,10 @@ func newPackListCmd() *cobra.Command {
 // (runMigrateLegacy, internal/cli/migrate.go) — so this points the operator
 // there instead.
 func addPack(targetDir string, lang string) error {
+	if err := validatePackName(lang); err != nil {
+		return err
+	}
+
 	absDir, err := filepath.Abs(targetDir)
 	if err != nil {
 		return err
@@ -105,18 +109,11 @@ func addPack(targetDir string, lang string) error {
 		}
 	}
 	// Record the pack in Meta.Packs if not already present.
-	alreadyListed := false
-	for _, p := range manifest.Meta.Packs {
-		if p == lang {
-			alreadyListed = true
-			break
-		}
-	}
-	if !alreadyListed {
+	if !slices.Contains(manifest.Meta.Packs, lang) {
 		manifest.Meta.Packs = append(manifest.Meta.Packs, lang)
 	}
 	if err := manifest.Write(manifestPath); err != nil {
-		fmt.Printf("⚠ Could not write manifest: %v\n", err)
+		return fmt.Errorf("writing manifest: %w", err)
 	}
 
 	created := len(pr.result.Created)
